@@ -441,7 +441,8 @@ fun ReminderTimePicker(
             text = ":",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 8.dp)
+            modifier = Modifier.padding(horizontal = 8.dp),
+            color = HabitTextPrimary
         )
         
         TimeNumberPicker(
@@ -480,7 +481,8 @@ fun TimeNumberPicker(
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.width(48.dp),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            color = HabitTextPrimary
         )
         
         IconButton(

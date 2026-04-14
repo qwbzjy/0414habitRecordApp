@@ -1,6 +1,5 @@
 package com.habit.tracker.core.navigation
 
-import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +22,6 @@ import org.koin.core.parameter.parametersOf
 import org.koin.java.KoinJavaComponent.getKoin
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppNavigation(
@@ -33,7 +31,7 @@ fun AppNavigation(
     val settingsRepository = remember {
         getKoin().get<SettingsRepository>()
     }
-    
+
     val darkModeState by settingsRepository.settingsFlow
         .map { settings -> settings.darkMode }
         .collectAsStateWithLifecycle(initialValue = "system")
@@ -45,34 +43,34 @@ fun AppNavigation(
     }
 
     HabitTrackerTheme(darkTheme = isDarkTheme) {
-        androidx.compose.material3.Surface(
-            modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+        Surface(
+            modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
             NavHost(
                 navController = navController,
                 startDestination = startDestination
             ) {
-        composable(Screen.Home.route) {
-            HomeScreen(
-                onNavigateToDetail = { habitId ->
-                    navController.navigate(Screen.HabitDetail.createRoute(habitId))
-                },
-                onNavigateToEditor = { habitId ->
-                    if (habitId == null) {
-                        navController.navigate(Screen.HabitEditor.route)
-                    } else {
-                        navController.navigate("${Screen.HabitEditor.route}/$habitId")
-                    }
-                },
-                onNavigateToStatistics = {
-                    navController.navigate(Screen.Statistics.route)
-                },
-                onNavigateToSettings = {
-                    navController.navigate(Screen.Settings.route)
+                composable(Screen.Home.route) {
+                    HomeScreen(
+                        onNavigateToDetail = { habitId ->
+                            navController.navigate(Screen.HabitDetail.createRoute(habitId))
+                        },
+                        onNavigateToEditor = { habitId ->
+                            if (habitId == null) {
+                                navController.navigate(Screen.HabitEditor.route)
+                            } else {
+                                navController.navigate("${Screen.HabitEditor.route}/$habitId")
+                            }
+                        },
+                        onNavigateToStatistics = {
+                            navController.navigate(Screen.Statistics.route)
+                        },
+                        onNavigateToSettings = {
+                            navController.navigate(Screen.Settings.route)
+                        }
+                    )
                 }
-            )
-        }
         
         composable(
             route = "${Screen.HabitEditor.route}/{habitId}",
@@ -133,7 +131,7 @@ fun AppNavigation(
                 }
             )
         }
-    }
+            }
         }
     }
 }
