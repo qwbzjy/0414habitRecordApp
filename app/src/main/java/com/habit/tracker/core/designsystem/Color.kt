@@ -41,3 +41,14 @@ val HabitColors = listOf(
     Color(0xFF607D8B),  // 蓝灰
     Color(0xFFF44336)   // 红
 )
+
+/**
+ * 将 Color 转换为十六进制字符串（不带 # 前缀）
+ */
+fun Color.toHex(): String {
+    val alpha = (alpha * 255).toInt()
+    val red = (red * 255).toInt()
+    val green = (green * 255).toInt()
+    val blue = (blue * 255).toInt()
+    return "%02X%02X%02X%02X".format(alpha, red, green, blue).substring(2) // 去掉 alpha
+}

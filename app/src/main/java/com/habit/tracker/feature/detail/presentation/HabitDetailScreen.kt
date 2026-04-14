@@ -22,6 +22,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.habit.tracker.core.common.DateUtils
 import com.habit.tracker.core.designsystem.*
+import com.habit.tracker.data.model.Habit
+import com.habit.tracker.data.model.HabitRecord
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -29,7 +31,7 @@ fun HabitDetailScreen(
     habitId: Long,
     onNavigateBack: () -> Unit,
     onNavigateToEditor: () -> Unit,
-    viewModel: HabitDetailViewModel = koinViewModel()
+    viewModel: HabitDetailViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
     
@@ -68,7 +70,18 @@ fun HabitDetailScreen(
                         totalChecked = uiState.totalChecked
                     )
                 }
-                
+
+                // 奖励信息卡片
+                item {
+                    val habit = uiState.habit
+                    if (habit != null && (habit.rewardName.isNotEmpty() || habit.rewardDescription.isNotEmpty())) {
+                        RewardInfoCard(
+                            rewardName = habit.rewardName,
+                            rewardDescription = habit.rewardDescription
+                        )
+                    }
+                }
+
                 // 日历
                 item {
                     CalendarCard(
@@ -233,7 +246,7 @@ fun CalendarCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "$year年$month月",
+                    text = year.toString() + "年" + month.toString() + "月",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = HabitTextPrimary
@@ -446,6 +459,63 @@ fun TodayCheckInCard(
                         Text("跳过")
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun RewardInfoCard(
+    rewardName: String,
+    rewardDescription: String
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = HabitCardBackground
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.CardGiftcard,
+                    contentDescription = "奖励",
+                    tint = HabitPrimary,
+                    modifier = Modifier.size(24.dp)
+                )
+                Text(
+                    text = "物质奖励",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = HabitTextPrimary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // 奖励名称
+            Text(
+                text = rewardName,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = HabitPrimary
+            )
+
+            // 奖励描述
+            if (rewardDescription.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = rewardDescription,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = HabitTextSecondary
+                )
             }
         }
     }

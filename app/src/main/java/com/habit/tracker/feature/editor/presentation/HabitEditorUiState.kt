@@ -16,6 +16,8 @@ data class HabitEditorUiState(
     val remindEnabled: Boolean = false,
     val remindTime: String = "08:00",
     val targetDays: String = "",
+    val rewardName: String = "",
+    val rewardDescription: String = "",
     val isLoading: Boolean = false,
     val isSaved: Boolean = false,
     val error: String? = null

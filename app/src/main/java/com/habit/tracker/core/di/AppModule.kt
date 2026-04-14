@@ -37,8 +37,8 @@ val dataModule = module {
  */
 val viewModelModule = module {
     viewModel { HomeViewModel(get()) }
-    viewModel { (habitId: Long) -> HabitDetailViewModel(habitId, get()) }
-    viewModel { HabitEditorViewModel(get()) }
+    viewModel { (habitId: Long) -> HabitDetailViewModel(habitId = habitId, habitRepository = get()) }
+    viewModel { (habitId: Long?) -> HabitEditorViewModel(habitRepository = get(), habitId = habitId) }
     viewModel { StatisticsViewModel(get()) }
-    viewModel { SettingsViewModel(get()) }
+    viewModel { SettingsViewModel(habitRepository = get(), settingsRepository = get()) }
 }

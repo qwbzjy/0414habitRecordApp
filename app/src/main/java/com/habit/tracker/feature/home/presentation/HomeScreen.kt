@@ -64,9 +64,10 @@ fun HomeScreen(
                     }
                 }
                 uiState.error != null -> {
+                    val errorMessage = uiState.error ?: "未知错误"
                     EmptyStateView(
                         title = "出错了",
-                        description = uiState.error,
+                        description = errorMessage,
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
@@ -87,29 +88,19 @@ fun HomeScreen(
                         items(uiState.habits, key = { it.id }) { habit ->
                             HabitCard(
                                 habit = habit,
-                                onClick = { onNavigateToDetail(habit.id) }
+                                onClick = { onNavigateToDetail(habit.id) },
+                                onCheckIn = { viewModel.onEvent(HomeUiEvent.CheckInHabit(habit.id)) },
+                                onUndoCheckIn = { viewModel.onEvent(HomeUiEvent.UndoCheckIn(habit.id)) }
                             )
                         }
-                        
+
                         // 今日完成度卡片
                         item {
                             TodayCompletionCard(
                                 completionRate = uiState.todayCompletionRate
                             )
                         }
-                        
-                        // 今日打卡按钮
-                        item {
-                            CheckInButton(
-                                onClick = {
-                                    // 一键打卡所有未完成习惯
-                                    uiState.habits.filterNot { it.isCheckedToday }.forEach { habit ->
-                                        viewModel.onEvent(HomeUiEvent.CheckInHabit(habit.id))
-                                    }
-                                }
-                            )
-                        }
-                        
+
                         // 底部间距
                         item {
                             Spacer(modifier = Modifier.height(80.dp))
@@ -126,7 +117,7 @@ fun HomeTopAppBar() {
     TopAppBar(
         title = {
             Text(
-                text = "习惯打卡",
+                text = "打卡",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = HabitTextPrimary
@@ -142,7 +133,9 @@ fun HomeTopAppBar() {
 @Composable
 fun HabitCard(
     habit: HabitItem,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onCheckIn: () -> Unit,
+    onUndoCheckIn: () -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -154,66 +147,111 @@ fun HabitCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(16.dp)
         ) {
-            // 左侧：图标 + 文字
+            // 上半部分：图标 + 文字 + 箭头
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // 图标
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(Color(habit.color.toLong(16)).copy(alpha = 0.1f)),
-                    contentAlignment = Alignment.Center
+                // 左侧：图标 + 文字
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Icon(
-                        imageVector = getIconForHabit(habit.icon),
-                        contentDescription = habit.name,
-                        tint = Color(habit.color.toLong(16)),
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-                
-                // 文字
-                Column {
-                    Text(
-                        text = habit.name,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = HabitTextPrimary
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    if (habit.isCheckedToday) {
-                        Text(
-                            text = habit.statusText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = HabitPrimary
-                        )
-                    } else {
-                        // 进度条
-                        ProgressBar(
-                            progress = habit.progress,
-                            color = Color(habit.color.toLong(16))
+                    // 图标
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(Color(habit.color.toLong(16)).copy(alpha = 0.1f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = getIconForHabit(habit.icon),
+                            contentDescription = habit.name,
+                            tint = Color(habit.color.toLong(16)),
+                            modifier = Modifier.size(24.dp)
                         )
                     }
+
+                    // 文字
+                    Column {
+                        Text(
+                            text = habit.name,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = HabitTextPrimary
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        if (habit.isCheckedToday) {
+                            Text(
+                                text = habit.statusText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = HabitPrimary
+                            )
+                        } else {
+                            // 进度条
+                            ProgressBar(
+                                progress = habit.progress,
+                                color = Color(habit.color.toLong(16))
+                            )
+                        }
+                    }
+                }
+
+                // 右侧：箭头
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = "查看详情",
+                    tint = HabitTextHint,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+
+            // 下半部分：打卡操作按钮
+            Spacer(modifier = Modifier.height(12.dp))
+            if (habit.isCheckedToday) {
+                // 已打卡状态 - 显示撤销按钮
+                OutlinedButton(
+                    onClick = onUndoCheckIn,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = HabitTextSecondary
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Undo,
+                        contentDescription = "撤销打卡",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("撤销打卡")
+                }
+            } else {
+                // 未打卡状态 - 显示打卡按钮
+                Button(
+                    onClick = onCheckIn,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = HabitPrimary
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = "打卡",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("今日打卡")
                 }
             }
-            
-            // 右侧：箭头
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = "查看详情",
-                tint = HabitTextHint,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }
@@ -310,28 +348,6 @@ fun TodayCompletionCard(
     }
 }
 
-@Composable
-fun CheckInButton(
-    onClick: () -> Unit
-) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp),
-        shape = RoundedCornerShape(26.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = HabitPrimary
-        )
-    ) {
-        Text(
-            text = "今日打卡",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = Color.White
-        )
-    }
-}
 
 @Composable
 fun EmptyStateView(

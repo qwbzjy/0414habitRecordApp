@@ -32,7 +32,7 @@ import org.koin.androidx.compose.koinViewModel
 fun HabitEditorScreen(
     habitId: Long?,
     onNavigateBack: () -> Unit,
-    viewModel: HabitEditorViewModel = koinViewModel()
+    viewModel: HabitEditorViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
     
@@ -111,6 +111,14 @@ fun HabitEditorScreen(
                     TargetDaysSection(
                         targetDays = uiState.targetDays,
                         onTargetDaysChange = { viewModel.onTargetDaysChange(it) }
+                    )
+
+                    // 物质奖励设置
+                    RewardSection(
+                        rewardName = uiState.rewardName,
+                        rewardDescription = uiState.rewardDescription,
+                        onRewardNameChange = { viewModel.onRewardNameChange(it) },
+                        onRewardDescriptionChange = { viewModel.onRewardDescriptionChange(it) }
                     )
                 }
             }
@@ -309,8 +317,8 @@ fun ColorSelectorSection(
             HabitColors.forEach { color ->
                 ColorItem(
                     color = color,
-                    isSelected = selectedColor == color.value.substring(2),
-                    onClick = { onColorSelect(color.value.substring(2)) }
+                    isSelected = selectedColor == color.toHex(),
+                    onClick = { onColorSelect(color.toHex()) }
                 )
             }
         }
@@ -406,7 +414,7 @@ fun RepeatTypeSection(
 }
 
 @Composable
-fun WeekDayChip(
+fun RowScope.WeekDayChip(
     day: String,
     isSelected: Boolean,
     onClick: () -> Unit
@@ -568,6 +576,53 @@ fun TargetDaysSection(
             placeholder = { Text("例如：30", color = HabitTextHint) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = HabitPrimary,
+                unfocusedBorderColor = HabitDivider
+            )
+        )
+    }
+}
+
+@Composable
+fun RewardSection(
+    rewardName: String,
+    rewardDescription: String,
+    onRewardNameChange: (String) -> Unit,
+    onRewardDescriptionChange: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = "物质奖励（可选）",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = HabitTextPrimary
+        )
+
+        // 奖励名称输入
+        OutlinedTextField(
+            value = rewardName,
+            onValueChange = onRewardNameChange,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("例如：看一场电影、买一件衣服", color = HabitTextHint) },
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = HabitPrimary,
+                unfocusedBorderColor = HabitDivider
+            )
+        )
+
+        // 奖励描述输入
+        OutlinedTextField(
+            value = rewardDescription,
+            onValueChange = onRewardDescriptionChange,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("奖励详细说明（可选）", color = HabitTextHint) },
+            maxLines = 3,
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,

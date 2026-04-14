@@ -20,12 +20,12 @@ data class AppSettings(
 )
 
 class SettingsRepository(private val context: Context) {
-    
+
     private object PreferencesKeys {
-        val GLOBAL_REMIND_ENABLED = booleanPrefKey("global_remind_enabled")
-        val DEFAULT_REMIND_TIME = stringPrefKey("default_remind_time")
-        val START_WEEK_DAY = intPrefKey("start_week_day")
-        val DARK_MODE = stringPrefKey("dark_mode")
+        val GLOBAL_REMIND_ENABLED = booleanPreferencesKey("global_remind_enabled")
+        val DEFAULT_REMIND_TIME = stringPreferencesKey("default_remind_time")
+        val START_WEEK_DAY = intPreferencesKey("start_week_day")
+        val DARK_MODE = stringPreferencesKey("dark_mode")
     }
     
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { preferences ->

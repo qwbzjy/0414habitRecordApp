@@ -1,0 +1,13 @@
+@echo off
+echo Downloading Gradle wrapper...
+powershell -Command "& {Invoke-WebRequest -Uri 'https://services.gradle.org/distributions/gradle-8.2-bin.zip' -OutFile 'gradle-8.2-bin.zip'}"
+echo Extracting...
+powershell -Command "& {Expand-Archive -Path 'gradle-8.2-bin.zip' -DestinationPath '.' -Force}"
+echo Copying gradle-wrapper.jar...
+if exist "gradle-8.2\lib\plugins\gradle-wrapper*.jar" (
+    copy /Y "gradle-8.2\lib\plugins\gradle-wrapper*.jar" "gradle\wrapper\"
+)
+echo Cleaning up...
+if exist "gradle-8.2-bin.zip" del "gradle-8.2-bin.zip"
+if exist "gradle-8.2" rmdir /s /q "gradle-8.2"
+echo Done!

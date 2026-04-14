@@ -13,8 +13,7 @@ import kotlinx.coroutines.launch
 
 class HabitDetailViewModel(
     private val habitId: Long,
-    private val habitRepository: HabitRepository,
-    savedStateHandle: SavedStateHandle
+    private val habitRepository: HabitRepository
 ) : ViewModel() {
     
     private val _uiState = MutableStateFlow(HabitDetailUiState(habitId = habitId))

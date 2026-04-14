@@ -102,16 +102,17 @@ class HomeViewModel(
         when (event) {
             is HomeUiEvent.CheckInHabit -> checkInHabit(event.habitId, status = 1)
             is HomeUiEvent.SkipHabit -> checkInHabit(event.habitId, status = 2)
+            is HomeUiEvent.UndoCheckIn -> undoCheckIn(event.habitId)
             HomeUiEvent.Refresh -> loadHabits()
             else -> { /* 导航事件由 UI 处理 */ }
         }
     }
-    
+
     private fun checkInHabit(habitId: Long, status: Int) {
         viewModelScope.launch {
             val todayStart = DateUtils.getStartOfDay()
             val existingRecord = habitRepository.getRecordByDate(habitId, todayStart)
-            
+
             if (existingRecord != null) {
                 habitRepository.updateRecord(existingRecord.copy(status = status))
             } else {
@@ -122,6 +123,18 @@ class HomeViewModel(
                         status = status
                     )
                 )
+            }
+        }
+    }
+
+    private fun undoCheckIn(habitId: Long) {
+        viewModelScope.launch {
+            val todayStart = DateUtils.getStartOfDay()
+            val existingRecord = habitRepository.getRecordByDate(habitId, todayStart)
+
+            // 如果今天有记录且状态是已打卡或已跳过，则删除该记录
+            if (existingRecord != null && (existingRecord.status == 1 || existingRecord.status == 2)) {
+                habitRepository.deleteRecord(existingRecord)
             }
         }
     }

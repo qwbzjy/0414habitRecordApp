@@ -21,7 +21,9 @@ data class Habit(
     val remindEnabled: Boolean = false,
     val remindTime: String = "08:00",
     val createTime: Long = System.currentTimeMillis(),
-    val targetDays: Int = 0
+    val targetDays: Int = 0,
+    val rewardName: String = "", // 物质奖励名称
+    val rewardDescription: String = "" // 奖励描述
 )
 
 /**

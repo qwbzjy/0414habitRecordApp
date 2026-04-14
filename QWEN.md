@@ -25,6 +25,8 @@ UI 图片列表（位于项目根目录，与 claude.md 同级）：
 - 本地存储：Room Database（习惯/打卡记录）+ DataStore（设置）
 - 图表：MPAndroidChart Compose 封装（统计可视化）
 - 提醒：AlarmManager + 本地通知（每日打卡提醒）
+- android studio 版本：Android Studio Panda 2 | 2025.3.2
+- jdk版本：jdk21
 
 ## 目录结构
 com.habit.tracker      // 根包名

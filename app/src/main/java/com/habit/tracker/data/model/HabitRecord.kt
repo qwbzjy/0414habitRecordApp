@@ -2,9 +2,6 @@ package com.habit.tracker.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverter
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 
 /**
  * 打卡记录实体类

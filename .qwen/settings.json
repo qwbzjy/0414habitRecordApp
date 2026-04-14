@@ -3,7 +3,14 @@
     "allow": [
       "Bash(git init)",
       "Bash(git add *)",
-      "Bash(git config *)"
+      "Bash(git config *)",
+      "Bash(powershell *)",
+      "Bash(gradle *)",
+      "Bash(gradlew *)",
+      "Bash(select-string *)",
+      "Bash(select-object *)",
+      "Bash(findstr *)",
+      "Bash(gradlew.bat *)"
     ]
   },
   "$version": 3

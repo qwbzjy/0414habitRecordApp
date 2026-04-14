@@ -1,6 +1,5 @@
 package com.habit.tracker.feature.editor.presentation
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.habit.tracker.data.model.Habit
@@ -10,10 +9,8 @@ import kotlinx.coroutines.launch
 
 class HabitEditorViewModel(
     private val habitRepository: HabitRepository,
-    savedStateHandle: SavedStateHandle
+    private val habitId: Long?
 ) : ViewModel() {
-    
-    private val habitId: Long? = savedStateHandle["habitId"]
     
     private val _uiState = MutableStateFlow(HabitEditorUiState(habitId = habitId))
     val uiState: StateFlow<HabitEditorUiState> = _uiState.asStateFlow()
@@ -27,7 +24,7 @@ class HabitEditorViewModel(
     private fun loadHabit() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
-            
+
             try {
                 val habit = habitRepository.getHabitById(habitId!!)
                 if (habit != null) {
@@ -41,6 +38,8 @@ class HabitEditorViewModel(
                             remindEnabled = habit.remindEnabled,
                             remindTime = habit.remindTime,
                             targetDays = if (habit.targetDays > 0) habit.targetDays.toString() else "",
+                            rewardName = habit.rewardName,
+                            rewardDescription = habit.rewardDescription,
                             isLoading = false
                         )
                     }
@@ -84,6 +83,14 @@ class HabitEditorViewModel(
     fun onTargetDaysChange(days: String) {
         _uiState.update { it.copy(targetDays = days) }
     }
+
+    fun onRewardNameChange(name: String) {
+        _uiState.update { it.copy(rewardName = name) }
+    }
+
+    fun onRewardDescriptionChange(description: String) {
+        _uiState.update { it.copy(rewardDescription = description) }
+    }
     
     fun saveHabit() {
         viewModelScope.launch {
@@ -104,7 +111,9 @@ class HabitEditorViewModel(
                     repeatDays = state.repeatDays,
                     remindEnabled = state.remindEnabled,
                     remindTime = state.remindTime,
-                    targetDays = state.targetDays.toIntOrNull() ?: 0
+                    targetDays = state.targetDays.toIntOrNull() ?: 0,
+                    rewardName = state.rewardName,
+                    rewardDescription = state.rewardDescription
                 )
                 
                 if (state.habitId != null) {

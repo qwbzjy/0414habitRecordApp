@@ -7,6 +7,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +25,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habit.tracker.core.designsystem.*
 import org.koin.androidx.compose.koinViewModel
 
@@ -29,7 +34,7 @@ fun StatisticsScreen(
     onNavigateBack: () -> Unit,
     viewModel: StatisticsViewModel = koinViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     
     Scaffold(
         topBar = {
@@ -119,16 +124,16 @@ fun OverviewCards(
                 modifier = Modifier.weight(1f),
                 title = "习惯总数",
                 value = "$totalHabits",
-                icon = androidx.compose.material.icons.Icons.Default.List
+                icon = Icons.Default.List
             )
             OverviewCard(
                 modifier = Modifier.weight(1f),
                 title = "累计打卡",
                 value = "$totalChecked",
-                icon = androidx.compose.material.icons.Icons.Default.CheckCircle
+                icon = Icons.Default.CheckCircle
             )
         }
-        
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -137,13 +142,13 @@ fun OverviewCards(
                 modifier = Modifier.weight(1f),
                 title = "本周完成率",
                 value = "${weekRate.toInt()}%",
-                icon = androidx.compose.material.icons.Icons.Default.DateRange
+                icon = Icons.Default.DateRange
             )
             OverviewCard(
                 modifier = Modifier.weight(1f),
                 title = "本月完成率",
                 value = "${monthRate.toInt()}%",
-                icon = androidx.compose.material.icons.Icons.Default.CalendarToday
+                icon = Icons.Default.CalendarToday
             )
         }
     }
@@ -387,7 +392,7 @@ fun LineChart(
             drawPath(
                 path = path,
                 color = HabitPrimary,
-                strokeWidth = 3.dp.toPx()
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx())
             )
             
             // 绘制数据点
