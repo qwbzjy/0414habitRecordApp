@@ -402,7 +402,8 @@ fun HomeBottomBar(
             icon = {
                 Icon(
                     imageVector = Icons.Default.Home,
-                    contentDescription = "首页"
+                    contentDescription = "首页",
+                    modifier = Modifier.size(24.dp)
                 )
             },
             label = { Text("首页") },
@@ -410,7 +411,8 @@ fun HomeBottomBar(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
                 unselectedIconColor = HabitTextSecondary,
-                unselectedTextColor = HabitTextSecondary
+                unselectedTextColor = HabitTextSecondary,
+                indicatorColor = HabitPrimaryLight
             )
         )
 
@@ -420,7 +422,8 @@ fun HomeBottomBar(
             icon = {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "添加习惯"
+                    contentDescription = "添加习惯",
+                    modifier = Modifier.size(24.dp)
                 )
             },
             label = { Text("添加") },
@@ -428,7 +431,8 @@ fun HomeBottomBar(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
                 unselectedIconColor = HabitTextSecondary,
-                unselectedTextColor = HabitTextSecondary
+                unselectedTextColor = HabitTextSecondary,
+                indicatorColor = HabitPrimaryLight
             )
         )
 
@@ -438,7 +442,8 @@ fun HomeBottomBar(
             icon = {
                 Icon(
                     imageVector = Icons.Default.BarChart,
-                    contentDescription = "统计"
+                    contentDescription = "统计",
+                    modifier = Modifier.size(24.dp)
                 )
             },
             label = { Text("统计") },
@@ -446,7 +451,8 @@ fun HomeBottomBar(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
                 unselectedIconColor = HabitTextSecondary,
-                unselectedTextColor = HabitTextSecondary
+                unselectedTextColor = HabitTextSecondary,
+                indicatorColor = HabitPrimaryLight
             )
         )
 
@@ -456,7 +462,8 @@ fun HomeBottomBar(
             icon = {
                 Icon(
                     imageVector = Icons.Default.Settings,
-                    contentDescription = "设置"
+                    contentDescription = "设置",
+                    modifier = Modifier.size(24.dp)
                 )
             },
             label = { Text("设置") },
@@ -464,7 +471,8 @@ fun HomeBottomBar(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
                 unselectedIconColor = HabitTextSecondary,
-                unselectedTextColor = HabitTextSecondary
+                unselectedTextColor = HabitTextSecondary,
+                indicatorColor = HabitPrimaryLight
             )
         )
     }

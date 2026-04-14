@@ -30,6 +30,23 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // 显示消息
+    LaunchedEffect(uiState.showMessage) {
+        uiState.showMessage?.let { message ->
+            snackbarHostState.showSnackbar(message)
+            viewModel.clearMessage()
+        }
+    }
+
+    // 显示错误消息
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { error ->
+            snackbarHostState.showSnackbar(error)
+            viewModel.clearError()
+        }
+    }
 
     // 导出文件选择器
     val exportLauncher = rememberLauncherForActivityResult(
@@ -49,14 +66,6 @@ fun SettingsScreen(
         }
     }
 
-    // 显示消息
-    LaunchedEffect(uiState.showMessage) {
-        uiState.showMessage?.let { message ->
-            // TODO: 显示 Snackbar
-            viewModel.clearMessage()
-        }
-    }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -64,7 +73,8 @@ fun SettingsScreen(
                     Text(
                         text = "设置",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = HabitTextPrimary
                     )
                 },
                 navigationIcon = {
@@ -80,6 +90,7 @@ fun SettingsScreen(
                 )
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         containerColor = HabitBackground
     ) { paddingValues ->
         Column(

@@ -43,7 +43,8 @@ fun StatisticsScreen(
                     Text(
                         text = "数据统计",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = HabitTextPrimary
                     )
                 },
                 navigationIcon = {
