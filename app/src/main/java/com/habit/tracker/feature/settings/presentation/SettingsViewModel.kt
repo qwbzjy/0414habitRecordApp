@@ -164,6 +164,9 @@ class SettingsViewModel(
                         showMessage = "数据已清空"
                     )
                 }
+                
+                // 触发首页刷新
+                // 由于使用了 Flow，清空数据库后会自动触发 UI 更新
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(error = "清空数据失败: ${e.message}")
