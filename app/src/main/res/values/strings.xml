@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">习惯打卡</string>
+    
+    <!-- 导航 -->
+    <string name="nav_home">首页</string>
+    <string name="nav_statistics">统计</string>
+    <string name="nav_settings">设置</string>
+    
+    <!-- 首页 -->
+    <string name="home_title">我的习惯</string>
+    <string name="home_today_title">今日打卡</string>
+    <string name="home_empty_title">还没有习惯</string>
+    <string name="home_empty_desc">点击下方按钮创建你的第一个习惯吧</string>
+    <string name="btn_add_habit">添加习惯</string>
+    
+    <!-- 习惯编辑 -->
+    <string name="editor_new_habit">新建习惯</string>
+    <string name="editor_edit_habit">编辑习惯</string>
+    <string name="hint_habit_name">输入习惯名称</string>
+    <string name="label_icon">图标</string>
+    <string name="label_color">颜色</string>
+    <string name="label_repeat">重复周期</string>
+    <string name="label_remind">提醒</string>
+    <string name="label_target_days">目标天数</string>
+    <string name="hint_target_days">可选，例如 30</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_delete">删除</string>
+    
+    <!-- 重复类型 -->
+    <string name="repeat_every_day">每天</string>
+    <string name="repeat_weekdays">工作日</string>
+    <string name="repeat_weekend">周末</string>
+    <string name="repeat_custom">自定义</string>
+    
+    <!-- 星期 -->
+    <string name="mon">一</string>
+    <string name="tue">二</string>
+    <string name="wed">三</string>
+    <string name="thu">四</string>
+    <string name="fri">五</string>
+    <string name="sat">六</string>
+    <string name="sun">日</string>
+    
+    <!-- 详情页 -->
+    <string name="detail_title">习惯详情</string>
+    <string name="label_streak">连续天数</string>
+    <string name="label_total">累计打卡</string>
+    <string name="label_completion">完成率</string>
+    <string name="label_calendar">打卡日历</string>
+    <string name="label_history">历史记录</string>
+    <string name="btn_check_in">打卡</string>
+    <string name="btn_skip">跳过</string>
+    <string name="hint_note">添加备注（可选）</string>
+    
+    <!-- 统计页 -->
+    <string name="stats_title">数据统计</string>
+    <string name="stats_week">本周</string>
+    <string name="stats_month">本月</string>
+    <string name="stats_year">今年</string>
+    <string name="stats_all">全部</string>
+    <string name="stats_completion_rate">完成率</string>
+    <string name="stats_total_days">累计天数</string>
+    <string name="stats_current_streak">当前连续</string>
+    <string name="stats_longest_streak">最长连续</string>
+    
+    <!-- 设置页 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_data">数据管理</string>
+    <string name="settings_export">导出数据</string>
+    <string name="settings_import">导入数据</string>
+    <string name="settings_clear">清空数据</string>
+    <string name="settings_reminder">提醒设置</string>
+    <string name="settings_reminder_enabled">开启提醒</string>
+    <string name="settings_reminder_time">提醒时间</string>
+    <string name="settings_theme">主题设置</string>
+    <string name="settings_dark_mode">深色模式</string>
+    <string name="settings_follow_system">跟随系统</string>
+    <string name="settings_week_start">周起始日</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_version">版本号</string>
+    
+    <!-- 提示消息 -->
+    <string name="toast_save_success">保存成功</string>
+    <string name="toast_delete_confirm">确定要删除这个习惯吗？</string>
+    <string name="toast_delete_success">删除成功</string>
+    <string name="toast_export_success">导出成功</string>
+    <string name="toast_import_success">导入成功</string>
+    <string name="toast_clear_success">数据已清空</string>
+    <string name="toast_permission_denied">权限被拒绝</string>
+    <string name="toast_export_failed">导出失败</string>
+    <string name="toast_import_failed">导入失败</string>
+    <string name="toast_check_in_success">打卡成功</string>
+    <string name="toast_skip_success">已跳过</string>
+    <string name="toast_already_checked">今日已打卡</string>
+    
+    <!-- 对话框 -->
+    <string name="dialog_confirm">确认</string>
+    <string name="dialog_ok">确定</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_clear_data">清空数据</string>
+    <string name="dialog_clear_desc">此操作不可恢复，确定要清空所有数据吗？</string>
+</resources>
