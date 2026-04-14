@@ -43,7 +43,8 @@ fun HomeScreen(
         bottomBar = {
             HomeBottomBar(
                 onNavigateToEditor = { onNavigateToEditor(null) },
-                onNavigateToStatistics = onNavigateToStatistics
+                onNavigateToStatistics = onNavigateToStatistics,
+                onNavigateToSettings = onNavigateToSettings
             )
         },
         containerColor = HabitBackground
@@ -388,7 +389,8 @@ fun EmptyStateView(
 @Composable
 fun HomeBottomBar(
     onNavigateToEditor: () -> Unit,
-    onNavigateToStatistics: () -> Unit
+    onNavigateToStatistics: () -> Unit,
+    onNavigateToSettings: () -> Unit
 ) {
     NavigationBar(
         containerColor = HabitCardBackground,
@@ -421,7 +423,7 @@ fun HomeBottomBar(
                     contentDescription = "添加习惯"
                 )
             },
-            label = { Text("添加习惯") },
+            label = { Text("添加") },
             colors = NavigationBarItemDefaults.colors(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
@@ -440,6 +442,24 @@ fun HomeBottomBar(
                 )
             },
             label = { Text("统计") },
+            colors = NavigationBarItemDefaults.colors(
+                selectedIconColor = HabitPrimary,
+                selectedTextColor = HabitPrimary,
+                unselectedIconColor = HabitTextSecondary,
+                unselectedTextColor = HabitTextSecondary
+            )
+        )
+
+        NavigationBarItem(
+            selected = false,
+            onClick = onNavigateToSettings,
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "设置"
+                )
+            },
+            label = { Text("设置") },
             colors = NavigationBarItemDefaults.colors(
                 selectedIconColor = HabitPrimary,
                 selectedTextColor = HabitPrimary,
