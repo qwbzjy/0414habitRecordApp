@@ -154,10 +154,18 @@ class SettingsViewModel(
     fun clearData() {
         viewModelScope.launch {
             try {
+                // 先删除所有打卡记录
                 habitRepository.deleteAllHabits()
-                _uiState.update { it.copy(showMessage = "数据已清空") }
+                
+                _uiState.update { 
+                    it.copy(
+                        showMessage = "数据已清空，返回首页查看"
+                    ) 
+                }
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message) }
+                _uiState.update { 
+                    it.copy(error = "清空数据失败: ${e.message}") 
+                }
             }
         }
     }

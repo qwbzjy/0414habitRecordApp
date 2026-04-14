@@ -397,7 +397,7 @@ fun HomeBottomBar(
         tonalElevation = 8.dp
     ) {
         NavigationBarItem(
-            selected = true,
+            selected = false,
             onClick = { },
             icon = {
                 Icon(

@@ -340,7 +340,9 @@ fun ThemeSwitchCard(
                 onCheckedChange = onDarkModeChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = HabitPrimary
+                    checkedTrackColor = HabitPrimary,
+                    uncheckedThumbColor = Color.White,
+                    uncheckedTrackColor = Color.White
                 )
             )
         }
@@ -396,7 +398,9 @@ fun ReminderSettingsCard(
                     onCheckedChange = onRemindEnabledChange,
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
-                        checkedTrackColor = HabitPrimary
+                        checkedTrackColor = HabitPrimary,
+                        uncheckedThumbColor = Color.White,
+                        uncheckedTrackColor = Color.White
                     )
                 )
             }
