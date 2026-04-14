@@ -164,21 +164,20 @@ fun HabitCard(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     // 图标
+                    val habitColor = parseHabitColor(habit.color)
                     Box(
                         modifier = Modifier
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(Color(habit.color.toLong(16)).copy(alpha = 0.1f)),
+                            .background(habitColor.copy(alpha = 0.1f)),
                         contentAlignment = Alignment.Center
                     ) {
                         val iconVector = getIconForHabit(habit.icon)
                         Icon(
                             imageVector = iconVector,
                             contentDescription = habit.name,
-                            tint = Color(habit.color.toLong(16)),
-                            modifier = Modifier
-                                .size(24.dp)
-                                .align(Alignment.Center)
+                            tint = habitColor,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
 
@@ -201,7 +200,7 @@ fun HabitCard(
                             // 进度条
                             ProgressBar(
                                 progress = habit.progress,
-                                color = Color(habit.color.toLong(16))
+                                color = habitColor
                             )
                         }
                     }
@@ -412,7 +411,7 @@ fun HomeBottomBar(
                 unselectedTextColor = HabitTextSecondary
             )
         )
-        
+
         NavigationBarItem(
             selected = false,
             onClick = onNavigateToEditor,
@@ -430,7 +429,7 @@ fun HomeBottomBar(
                 unselectedTextColor = HabitTextSecondary
             )
         )
-        
+
         NavigationBarItem(
             selected = false,
             onClick = onNavigateToStatistics,
@@ -448,6 +447,29 @@ fun HomeBottomBar(
                 unselectedTextColor = HabitTextSecondary
             )
         )
+    }
+}
+
+/**
+ * 解析习惯颜色值
+ * 支持格式: "4CAF50" 或 "#4CAF50" 或 "FF4CAF50"
+ * 返回包含完全不透明度的 Color 对象
+ */
+fun parseHabitColor(colorString: String): Color {
+    val cleaned = colorString.removePrefix("#")
+    return when (cleaned.length) {
+        6 -> {
+            // RGB 格式，添加 FF alpha
+            Color(0xFF000000.toLong() or cleaned.toLong(16))
+        }
+        8 -> {
+            // ARGB 格式
+            Color(cleaned.toLong(16))
+        }
+        else -> {
+            // 默认返回绿色
+            HabitPrimary
+        }
     }
 }
 

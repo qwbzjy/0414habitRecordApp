@@ -28,6 +28,12 @@ interface HabitDao {
     
     @Query("DELETE FROM habits")
     suspend fun deleteAllHabits()
+
+    @Query("SELECT * FROM habits ORDER BY createTime DESC")
+    suspend fun getAllHabitsSync(): List<Habit>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertHabits(habits: List<Habit>): List<Long>
 }
 
 /**
@@ -65,4 +71,10 @@ interface HabitRecordDao {
     
     @Query("SELECT * FROM habit_records WHERE habitId = :habitId AND status = 1 ORDER BY date DESC")
     suspend fun getCheckedRecords(habitId: Long): List<HabitRecord>
+
+    @Query("SELECT * FROM habit_records ORDER BY date DESC")
+    suspend fun getAllRecordsSync(): List<HabitRecord>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRecords(records: List<HabitRecord>): List<Long>
 }

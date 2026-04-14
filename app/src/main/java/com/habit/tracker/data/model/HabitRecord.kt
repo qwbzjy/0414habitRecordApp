@@ -2,10 +2,12 @@ package com.habit.tracker.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 /**
  * 打卡记录实体类
  */
+@Serializable
 @Entity(tableName = "habit_records")
 data class HabitRecord(
     @PrimaryKey(autoGenerate = true)

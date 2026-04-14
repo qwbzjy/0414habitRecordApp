@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -218,7 +217,7 @@ fun NameInputSection(
             placeholder = { Text("输入习惯名称", color = HabitTextHint) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
-            textStyle = LocalTextStyle.current.copy(color = HabitTextPrimary),
+            textStyle = androidx.compose.ui.text.TextStyle(color = HabitTextPrimary),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,
                 unfocusedBorderColor = HabitDivider

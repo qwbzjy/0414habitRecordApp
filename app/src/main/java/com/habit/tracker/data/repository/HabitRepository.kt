@@ -64,9 +64,25 @@ class HabitRepositoryImpl(
     override suspend fun getTotalCheckedCount(habitId: Long): Int {
         return recordDao.getTotalCheckedCount(habitId)
     }
-    
+
     override suspend fun getCheckedRecords(habitId: Long): List<HabitRecord> {
         return recordDao.getCheckedRecords(habitId)
+    }
+
+    override suspend fun getAllHabitsSync(): List<Habit> {
+        return habitDao.getAllHabitsSync()
+    }
+
+    override suspend fun getAllRecordsSync(): List<HabitRecord> {
+        return recordDao.getAllRecordsSync()
+    }
+
+    override suspend fun insertHabits(habits: List<Habit>): List<Long> {
+        return habitDao.insertHabits(habits)
+    }
+
+    override suspend fun insertRecords(records: List<HabitRecord>): List<Long> {
+        return recordDao.insertRecords(records)
     }
 }
 
@@ -77,7 +93,7 @@ interface HabitRepository {
     suspend fun updateHabit(habit: Habit)
     suspend fun deleteHabit(habit: Habit)
     suspend fun deleteAllHabits()
-    
+
     fun getRecordsByHabitId(habitId: Long): Flow<List<HabitRecord>>
     suspend fun getRecordByDate(habitId: Long, date: Long): HabitRecord?
     suspend fun getRecentRecords(habitId: Long, limit: Int): List<HabitRecord>
@@ -86,4 +102,10 @@ interface HabitRepository {
     suspend fun deleteRecord(record: HabitRecord)
     suspend fun getTotalCheckedCount(habitId: Long): Int
     suspend fun getCheckedRecords(habitId: Long): List<HabitRecord>
+    
+    // 批量操作（用于导入导出）
+    suspend fun getAllHabitsSync(): List<Habit>
+    suspend fun getAllRecordsSync(): List<HabitRecord>
+    suspend fun insertHabits(habits: List<Habit>): List<Long>
+    suspend fun insertRecords(records: List<HabitRecord>): List<Long>
 }

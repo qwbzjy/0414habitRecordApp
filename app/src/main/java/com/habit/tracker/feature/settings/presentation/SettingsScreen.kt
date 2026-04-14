@@ -1,5 +1,8 @@
 package com.habit.tracker.feature.settings.presentation
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,8 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.habit.tracker.core.common.DataBackupManager
 import com.habit.tracker.core.designsystem.*
 import org.koin.androidx.compose.koinViewModel
 
@@ -24,7 +29,26 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    
+    val context = LocalContext.current
+
+    // 导出文件选择器
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri: Uri? ->
+        uri?.let {
+            viewModel.exportData(it)
+        }
+    }
+
+    // 导入文件选择器
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        uri?.let {
+            viewModel.importData(it)
+        }
+    }
+
     // 显示消息
     LaunchedEffect(uiState.showMessage) {
         uiState.showMessage?.let { message ->
@@ -32,7 +56,7 @@ fun SettingsScreen(
             viewModel.clearMessage()
         }
     }
-    
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -67,19 +91,26 @@ fun SettingsScreen(
         ) {
             // 数据管理卡片
             DataManagementCard(
-                onExport = { viewModel.exportData() },
-                onImport = { viewModel.importData() },
+                onExport = {
+                    // 触发导出，打开文件选择器
+                    val fileName = DataBackupManager(context).generateExportFileName()
+                    exportLauncher.launch(fileName)
+                },
+                onImport = {
+                    // 触发导入，打开文件选择器
+                    importLauncher.launch(arrayOf("application/json"))
+                },
                 onClear = { viewModel.clearData() },
                 isExporting = uiState.isExporting,
                 isImporting = uiState.isImporting
             )
-            
+
             // 主题切换
             ThemeSwitchCard(
                 isDarkMode = uiState.darkMode == "dark",
                 onDarkModeChange = { viewModel.onDarkModeChange(it) }
             )
-            
+
             // 提醒时间设置
             ReminderSettingsCard(
                 remindEnabled = uiState.remindEnabled,
@@ -87,7 +118,7 @@ fun SettingsScreen(
                 onRemindEnabledChange = { viewModel.onRemindEnabledChange(it) },
                 onRemindTimeChange = { viewModel.onRemindTimeChange(it) }
             )
-            
+
             // 关于
             AboutCard()
         }

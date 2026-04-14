@@ -1,6 +1,7 @@
 package com.habit.tracker.core.di
 
 import android.content.Context
+import com.habit.tracker.core.common.DataBackupManager
 import com.habit.tracker.data.local.HabitDatabase
 import com.habit.tracker.data.repository.HabitRepository
 import com.habit.tracker.data.repository.HabitRepositoryImpl
@@ -21,15 +22,17 @@ val dataModule = module {
     single { HabitDatabase.getInstance(androidContext()) }
     single { get<HabitDatabase>().habitDao() }
     single { get<HabitDatabase>().habitRecordDao() }
-    
-    single<HabitRepository> { 
+
+    single<HabitRepository> {
         HabitRepositoryImpl(
             habitDao = get(),
             recordDao = get()
-        ) 
+        )
     }
-    
+
     single { SettingsRepository(androidContext()) }
+    
+    single { DataBackupManager(androidContext()) }
 }
 
 /**
@@ -40,5 +43,5 @@ val viewModelModule = module {
     viewModel { (habitId: Long) -> HabitDetailViewModel(habitId = habitId, habitRepository = get()) }
     viewModel { (habitId: Long?) -> HabitEditorViewModel(habitRepository = get(), habitId = habitId) }
     viewModel { StatisticsViewModel(get()) }
-    viewModel { SettingsViewModel(habitRepository = get(), settingsRepository = get()) }
+    viewModel { SettingsViewModel(habitRepository = get(), settingsRepository = get(), dataBackupManager = get()) }
 }
