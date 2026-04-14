@@ -43,5 +43,5 @@ val viewModelModule = module {
     viewModel { (habitId: Long) -> HabitDetailViewModel(habitId = habitId, habitRepository = get()) }
     viewModel { (habitId: Long?) -> HabitEditorViewModel(habitRepository = get(), habitId = habitId) }
     viewModel { StatisticsViewModel(get()) }
-    viewModel { SettingsViewModel(habitRepository = get(), settingsRepository = get(), dataBackupManager = get()) }
+    viewModel { SettingsViewModel(application = get(), habitRepository = get(), settingsRepository = get(), dataBackupManager = get()) }
 }

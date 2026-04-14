@@ -1,27 +1,58 @@
 package com.habit.tracker.core.navigation
 
-import androidx.compose.runtime.Composable
+import android.content.Context
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.habit.tracker.core.designsystem.HabitTrackerTheme
+import com.habit.tracker.datastore.SettingsRepository
 import com.habit.tracker.feature.home.presentation.HomeScreen
 import com.habit.tracker.feature.settings.presentation.SettingsScreen
 import com.habit.tracker.feature.statistics.presentation.StatisticsScreen
 import com.habit.tracker.feature.detail.presentation.HabitDetailViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import org.koin.java.KoinJavaComponent.getKoin
+import kotlinx.coroutines.flow.map
+import androidx.compose.ui.Modifier
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppNavigation(
     navController: NavHostController,
     startDestination: String = Screen.Home.route
 ) {
-    NavHost(
-        navController = navController,
-        startDestination = startDestination
-    ) {
+    val settingsRepository = remember {
+        getKoin().get<SettingsRepository>()
+    }
+    
+    val darkModeState by settingsRepository.settingsFlow
+        .map { settings -> settings.darkMode }
+        .collectAsStateWithLifecycle(initialValue = "system")
+
+    val isDarkTheme = when (darkModeState) {
+        "dark" -> true
+        "light" -> false
+        else -> isSystemInDarkTheme()
+    }
+
+    HabitTrackerTheme(darkTheme = isDarkTheme) {
+        androidx.compose.material3.Surface(
+            modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            NavHost(
+                navController = navController,
+                startDestination = startDestination
+            ) {
         composable(Screen.Home.route) {
             HomeScreen(
                 onNavigateToDetail = { habitId ->
@@ -101,6 +132,8 @@ fun AppNavigation(
                     navController.popBackStack()
                 }
             )
+        }
+    }
         }
     }
 }

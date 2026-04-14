@@ -1,7 +1,8 @@
 package com.habit.tracker.feature.settings.presentation
 
+import android.app.Application
 import android.net.Uri
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.habit.tracker.core.common.DataBackupManager
 import com.habit.tracker.data.repository.HabitRepository
@@ -10,10 +11,11 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 class SettingsViewModel(
+    application: Application,
     private val habitRepository: HabitRepository,
     private val settingsRepository: SettingsRepository,
     private val dataBackupManager: DataBackupManager
-) : ViewModel() {
+) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
@@ -156,15 +158,15 @@ class SettingsViewModel(
             try {
                 // 先删除所有打卡记录
                 habitRepository.deleteAllHabits()
-                
-                _uiState.update { 
+
+                _uiState.update {
                     it.copy(
-                        showMessage = "数据已清空，返回首页查看"
-                    ) 
+                        showMessage = "数据已清空"
+                    )
                 }
             } catch (e: Exception) {
-                _uiState.update { 
-                    it.copy(error = "清空数据失败: ${e.message}") 
+                _uiState.update {
+                    it.copy(error = "清空数据失败: ${e.message}")
                 }
             }
         }

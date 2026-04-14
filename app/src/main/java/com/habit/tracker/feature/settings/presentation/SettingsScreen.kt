@@ -341,8 +341,8 @@ fun ThemeSwitchCard(
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
                     checkedTrackColor = HabitPrimary,
-                    uncheckedThumbColor = Color.White,
-                    uncheckedTrackColor = Color.White
+                    uncheckedThumbColor = androidx.compose.ui.graphics.Color(0xFFBDBDBD),
+                    uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFFE0E0E0)
                 )
             )
         }
@@ -399,8 +399,8 @@ fun ReminderSettingsCard(
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
                         checkedTrackColor = HabitPrimary,
-                        uncheckedThumbColor = Color.White,
-                        uncheckedTrackColor = Color.White
+                        uncheckedThumbColor = androidx.compose.ui.graphics.Color(0xFFBDBDBD),
+                        uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFFE0E0E0)
                     )
                 )
             }
