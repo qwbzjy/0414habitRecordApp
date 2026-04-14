@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -147,7 +148,8 @@ fun EditorTopAppBar(
             Text(
                 text = if (isEditMode) "编辑习惯" else "新建习惯",
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = HabitTextPrimary
             )
         },
         navigationIcon = {
@@ -216,6 +218,7 @@ fun NameInputSection(
             placeholder = { Text("输入习惯名称", color = HabitTextHint) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
+            textStyle = LocalTextStyle.current.copy(color = HabitTextPrimary),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,
                 unfocusedBorderColor = HabitDivider
@@ -579,7 +582,10 @@ fun TargetDaysSection(
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,
-                unfocusedBorderColor = HabitDivider
+                unfocusedBorderColor = HabitDivider,
+                focusedTextColor = HabitTextPrimary,
+                unfocusedTextColor = HabitTextPrimary,
+                cursorColor = HabitPrimary
             )
         )
     }
@@ -612,7 +618,10 @@ fun RewardSection(
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,
-                unfocusedBorderColor = HabitDivider
+                unfocusedBorderColor = HabitDivider,
+                focusedTextColor = HabitTextPrimary,
+                unfocusedTextColor = HabitTextPrimary,
+                cursorColor = HabitPrimary
             )
         )
 
@@ -626,7 +635,10 @@ fun RewardSection(
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = HabitPrimary,
-                unfocusedBorderColor = HabitDivider
+                unfocusedBorderColor = HabitDivider,
+                focusedTextColor = HabitTextPrimary,
+                unfocusedTextColor = HabitTextPrimary,
+                cursorColor = HabitPrimary
             )
         )
     }

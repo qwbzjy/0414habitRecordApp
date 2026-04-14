@@ -171,11 +171,14 @@ fun HabitCard(
                             .background(Color(habit.color.toLong(16)).copy(alpha = 0.1f)),
                         contentAlignment = Alignment.Center
                     ) {
+                        val iconVector = getIconForHabit(habit.icon)
                         Icon(
-                            imageVector = getIconForHabit(habit.icon),
+                            imageVector = iconVector,
                             contentDescription = habit.name,
                             tint = Color(habit.color.toLong(16)),
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier
+                                .size(24.dp)
+                                .align(Alignment.Center)
                         )
                     }
 
@@ -458,6 +461,10 @@ fun getIconForHabit(iconId: Int): ImageVector {
         6 -> Icons.Default.Favorite
         7 -> Icons.Default.LocalCafe
         8 -> Icons.Default.MusicNote
+        9 -> Icons.Default.Home
+        10 -> Icons.Default.Work
+        11 -> Icons.Default.School
+        12 -> Icons.Default.SelfImprovement
         else -> Icons.Default.Star
     }
 }

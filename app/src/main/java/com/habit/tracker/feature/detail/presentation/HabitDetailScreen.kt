@@ -127,7 +127,8 @@ fun DetailTopAppBar(
             Text(
                 text = habitName,
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = HabitTextPrimary
             )
         },
         navigationIcon = {
