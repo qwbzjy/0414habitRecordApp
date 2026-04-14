@@ -57,22 +57,26 @@ class HomeViewModel(
         val habitItems = habits.map { habit ->
             val todayRecord = todayRecords.find { it.habitId == habit.id }
             val isCheckedToday = todayRecord?.status == 1
-            
+
             val habitRecords = allHabitRecords.find { it.first.id == habit.id }?.second ?: emptyList()
             val totalChecked = habitRecords.count { it.status == 1 }
-            
+
+            // 判断是否已完成周期
+            val isCompleted = habit.targetDays > 0 && totalChecked >= habit.targetDays
+
             val progress = if (habit.targetDays > 0) {
                 (totalChecked.toFloat() / habit.targetDays).coerceIn(0f, 1f)
             } else {
                 if (totalChecked > 0) 0.5f else 0f
             }
-            
+
             val statusText = when {
+                isCompleted -> "🎉 已完成周期"
                 isCheckedToday -> "今日完成打卡"
                 habit.targetDays > 0 -> "$totalChecked/${habit.targetDays} 天"
                 else -> "已完成 $totalChecked 天"
             }
-            
+
             HabitItem(
                 id = habit.id,
                 name = habit.name,
@@ -80,7 +84,8 @@ class HomeViewModel(
                 color = habit.color,
                 isCheckedToday = isCheckedToday,
                 statusText = statusText,
-                progress = progress
+                progress = progress,
+                isCompleted = isCompleted
             )
         }
         

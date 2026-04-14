@@ -24,5 +24,6 @@ data class HabitItem(
     val color: String,
     val isCheckedToday: Boolean,
     val statusText: String,
-    val progress: Float // 0-1 之间的进度
+    val progress: Float, // 0-1 之间的进度
+    val isCompleted: Boolean = false // 是否已完成周期
 )

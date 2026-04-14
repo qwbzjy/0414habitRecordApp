@@ -191,7 +191,15 @@ fun HabitCard(
                             color = HabitTextPrimary
                         )
                         Spacer(modifier = Modifier.height(4.dp))
-                        if (habit.isCheckedToday) {
+                        if (habit.isCompleted) {
+                            // 已完成周期 - 显示完成标签
+                            Text(
+                                text = habit.statusText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = HabitPrimary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        } else if (habit.isCheckedToday) {
                             Text(
                                 text = habit.statusText,
                                 style = MaterialTheme.typography.bodySmall,
@@ -218,7 +226,27 @@ fun HabitCard(
 
             // 下半部分：打卡操作按钮
             Spacer(modifier = Modifier.height(12.dp))
-            if (habit.isCheckedToday) {
+            if (habit.isCompleted) {
+                // 已完成周期 - 显示完成按钮（禁用）
+                Button(
+                    onClick = { },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = false,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = HabitCompleted,
+                        contentColor = HabitPrimary
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "已完成",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("周期已完成")
+                }
+            } else if (habit.isCheckedToday) {
                 // 已打卡状态 - 显示撤销按钮
                 OutlinedButton(
                     onClick = onUndoCheckIn,
