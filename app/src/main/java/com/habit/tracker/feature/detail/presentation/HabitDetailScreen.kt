@@ -67,7 +67,9 @@ fun HabitDetailScreen(
                     StatsCards(
                         currentStreak = uiState.currentStreak,
                         longestStreak = uiState.longestStreak,
-                        totalChecked = uiState.totalChecked
+                        totalChecked = uiState.totalChecked,
+                        monthChecked = uiState.monthChecked,
+                        totalSkipped = uiState.totalSkipped
                     )
                 }
 
@@ -104,7 +106,10 @@ fun HabitDetailScreen(
                 
                 // 历史记录
                 item {
-                    HistoryRecordsCard(records = uiState.records)
+                    HistoryRecordsCard(
+                        recordsByMonth = uiState.recordsByMonth,
+                        totalRecords = uiState.records.size
+                    )
                 }
             }
         }
@@ -151,32 +156,81 @@ fun DetailTopAppBar(
 fun StatsCards(
     currentStreak: Int,
     longestStreak: Int,
-    totalChecked: Int
+    totalChecked: Int,
+    monthChecked: Int,
+    totalSkipped: Int
 ) {
+    // 第一行
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         StatCard(
             modifier = Modifier.weight(1f),
-            title = "连续打卡",
+            title = "当前连续",
             value = "$currentStreak 天",
             icon = Icons.Default.LocalFireDepartment
         )
-        
+
         StatCard(
             modifier = Modifier.weight(1f),
             title = "最长连续",
             value = "$longestStreak 天",
             icon = Icons.Default.TrendingUp
         )
-        
+
+        StatCard(
+            modifier = Modifier.weight(1f),
+            title = "本月打卡",
+            value = "$monthChecked 次",
+            icon = Icons.Default.CalendarMonth
+        )
+    }
+
+    Spacer(modifier = Modifier.height(12.dp))
+
+    // 第二行
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         StatCard(
             modifier = Modifier.weight(1f),
             title = "累计打卡",
             value = "$totalChecked 天",
             icon = Icons.Default.CheckCircle
         )
+
+        StatCard(
+            modifier = Modifier.weight(1f),
+            title = "累计跳过",
+            value = "$totalSkipped 次",
+            icon = Icons.Default.SkipNext
+        )
+
+        // 占位卡片
+        Card(
+            modifier = Modifier.weight(1f),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = HabitCardBackground
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Star,
+                    contentDescription = "坚持",
+                    tint = HabitPrimary,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        }
     }
 }
 
@@ -523,7 +577,8 @@ fun RewardInfoCard(
 
 @Composable
 fun HistoryRecordsCard(
-    records: List<HabitRecord>
+    recordsByMonth: Map<String, List<HabitRecord>>,
+    totalRecords: Int
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -536,16 +591,28 @@ fun HistoryRecordsCard(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Text(
-                text = "历史记录",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = HabitTextPrimary
-            )
-            
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "历史记录",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = HabitTextPrimary
+                )
+                
+                Text(
+                    text = "共 $totalRecords 条",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = HabitTextSecondary
+                )
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
-            
-            if (records.isEmpty()) {
+
+            if (recordsByMonth.isEmpty()) {
                 Text(
                     text = "暂无打卡记录",
                     style = MaterialTheme.typography.bodyMedium,
@@ -556,13 +623,43 @@ fun HistoryRecordsCard(
                         .padding(vertical = 24.dp)
                 )
             } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                // 按月分组显示
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    items(records.take(10)) { record ->
-                        HistoryRecordItem(record = record)
+                    recordsByMonth.forEach { (month, records) ->
+                        MonthRecordsSection(
+                            month = month,
+                            records = records
+                        )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun MonthRecordsSection(
+    month: String,
+    records: List<HabitRecord>
+) {
+    Column {
+        // 月份标题
+        Text(
+            text = month,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = HabitPrimary,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+
+        // 该月的记录
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            records.forEach { record ->
+                HistoryRecordItem(record = record)
             }
         }
     }

@@ -26,27 +26,46 @@ class HabitDetailViewModel(
     private fun loadHabitAndRecords() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
-            
+
             try {
                 // 加载习惯信息
                 val habit = habitRepository.getHabitById(habitId)
-                
+
                 // 加载打卡记录
                 val records = habitRepository.getRecordsByHabitId(habitId).first()
-                
+
                 // 计算统计数据
                 val totalChecked = records.count { it.status == 1 }
                 val streak = StatsUtils.calculateStreak(records)
                 val longestStreak = StatsUtils.calculateLongestStreak(records)
+                val totalSkipped = records.count { it.status == 2 }
                 
+                // 计算本月打卡次数
+                val calendar = java.util.Calendar.getInstance()
+                val currentMonth = calendar.get(java.util.Calendar.MONTH)
+                val currentYear = calendar.get(java.util.Calendar.YEAR)
+                val monthChecked = records.count { record ->
+                    val recordCalendar = java.util.Calendar.getInstance()
+                    recordCalendar.timeInMillis = record.date
+                    recordCalendar.get(java.util.Calendar.MONTH) == currentMonth &&
+                    recordCalendar.get(java.util.Calendar.YEAR) == currentYear &&
+                    record.status == 1
+                }
+
                 // 获取日历数据
                 val calendarData = generateCalendarData(records)
                 
+                // 按月分组
+                val recordsByMonth = groupRecordsByMonth(records)
+
                 _uiState.update {
                     it.copy(
                         habit = habit,
                         records = records,
+                        recordsByMonth = recordsByMonth,
                         totalChecked = totalChecked,
+                        totalSkipped = totalSkipped,
+                        monthChecked = monthChecked,
                         currentStreak = streak,
                         longestStreak = longestStreak,
                         calendarData = calendarData,
@@ -57,6 +76,26 @@ class HabitDetailViewModel(
                 _uiState.update { it.copy(isLoading = false, error = e.message) }
             }
         }
+    }
+
+    private fun groupRecordsByMonth(records: List<HabitRecord>): Map<String, List<HabitRecord>> {
+        val grouped = mutableMapOf<String, List<HabitRecord>>()
+        
+        records.forEach { record ->
+            val calendar = java.util.Calendar.getInstance()
+            calendar.timeInMillis = record.date
+            val year = calendar.get(java.util.Calendar.YEAR)
+            val month = calendar.get(java.util.Calendar.MONTH) + 1
+            val key = "${year}年${month}月"
+            
+            if (!grouped.containsKey(key)) {
+                grouped[key] = mutableListOf()
+            }
+            (grouped[key] as MutableList).add(record)
+        }
+        
+        // 按月份排序（最新的月份在前）
+        return grouped.toSortedMap(compareByDescending { it })
     }
     
     private fun generateCalendarData(records: List<HabitRecord>): List<CalendarDay> {
